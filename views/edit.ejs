@@ -1,0 +1,38 @@
+<%-
+include("components/header.ejs",{
+title: "Editar Atendimento",
+auth:true,
+img:dadosUsuario.userImg
+}) %>
+
+<main>
+    <div class="mt-12 flex items-center justify-center flex-col">
+        <h2 class="text-center mb-3">Editar atendimento</h2>
+
+        <form action="/atendimentos/update" method="post" enctype="multipart/form-data" class="w-md">
+            <input
+                    class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                    type="date" name="data" placeholder="Data" required value="<%= atendimento.data %>">
+            <input
+                    class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                    type="text" name="servico" placeholder="Serviço" required value="<%= atendimento.servico %>">
+            <input
+                    class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                    type="text" name="cliente" placeholder="Cliente" required value="<%= atendimento.cliente %>">
+            <input type="hidden" name="id" value="<%= atendimento.id %>">
+            <input
+                    class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                    type="file" name="foto">
+            <input type="submit" name="action" value="Salvar"
+                   class="p-2 mb-2 bg-slate-800 hover:bg-slate-700 duration-300 rounded-sm outline-none w-full cursor-pointer text-white">
+        </form>
+    </div>
+</main>
+
+<% if(typeof erro != 'undefined') { %>
+    <script>
+        alert('Erro ao alterar!');
+    </script>
+<% } %>
+</body>
+</html>

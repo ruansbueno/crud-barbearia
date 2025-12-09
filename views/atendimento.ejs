@@ -1,0 +1,51 @@
+<%-
+    include("components/header.ejs",{
+    title: "Atendimentos",
+    auth:true,
+    img:dadosUsuario.userImg
+}) %>
+    <main class="p-3 flex justify-center flex-wrap">
+        <section class="flex items-center justify-between container">
+            <h2>Atendimentos</h2>
+            <a href="/atendimentos/create" class="rounded-md bg-slate-500 text-white py-2 px-3 hover:bg-slate-600 duration-300">Cadastrar novo atendimento</a>
+        </section>
+
+        <section class="flex items-center justify-start container mt-6 flex-wrap">
+
+            <% dadosAtendimento.forEach(atendimento => { %>
+                <article class="w-[32%] mx-2 mb-4 rounded-md bg-gray-100 p-3 h-105">
+                    <header class="flex items-center justify-center">
+                        <img src="/images/<%= atendimento.image %>" class="w-full rounded-md max-h-64">
+                    </header>
+
+                    <main class="my-3">
+                        <h2>Serviço: <%= atendimento.servico %></h2>
+                        <h2>Cliente: <%= atendimento.cliente %></h2>
+                        <h2>Data: <%= atendimento.data %></h2>
+                    </main>
+
+                    <footer class="pb-4 flex items-center justify-between">
+                        <% if(atendimento.author != dadosUsuario.userId) { %>
+                            <p class="block rounded-md py-2 px-3 bg-gray-200">Editar</p>
+
+                            <p class="block rounded-md py-2 px-3 bg-gray-200">Apagar</p>
+                        <% }else{ %>
+                            <a href="/atendimentos/<%= atendimento.id %>/edit" class="block rounded-md py-2 px-3 bg-blue-200 hover:bg-blue-300 duration-300">Editar</a>
+
+                            <form action="/atendimentos/<%= atendimento.id %>" method="get">
+                                <input type="submit" value="Apagar" class="rounded-md py-2 px-3 bg-red-300 hover:bg-red-400 duration-300">
+                            </form>
+                        <% } %>
+                    </footer>
+                </article>
+            <% }) %>
+        </section>
+    </main>
+
+<% if(typeof erro != 'undefined') { %>
+    <script>
+        alert('Erro ao apagar atendimento!');
+    </script>
+<% } %>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<%- include('components/header.ejs', {title: 'Login', auth:false}) %>
+
+
+    <main>
+        <div class="mt-12 flex items-center justify-center flex-col">
+            <h2 class="text-center mb-3">Login</h2>
+
+            <form action="/login" method="post">
+                <input
+                        class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                        type="text" name="email" placeholder="E-mail" required>
+                <input
+                        class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                        type="password" name="senha" placeholder="Senha" required>
+                <input type="submit" name="action" value="Entrar"
+                       class="p-2 mb-2 bg-slate-800 hover:bg-slate-700 duration-300 rounded-sm outline-none w-full cursor-pointer text-white">
+            </form>
+            <p>Não possui cadastro? <a href="/cadastro">Cadastrar-se</a></p>
+        </div>
+    </main>
+
+<% if(typeof erro != 'undefined') { %>
+    <script>
+        alert('Erro ao efetuar Login!');
+    </script>
+<% } %>
+</body>
+</html>

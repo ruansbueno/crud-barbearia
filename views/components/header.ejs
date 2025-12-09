@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-...replace-with-current-hash..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title><%= title %></title>
+</head>
+<body>
+    <header class="p-3 bg-slate-800 flex justify-center">
+        <div class="flex items-center justify-between container">
+            <h1 class="text-white">Administração Barbearia</h1>
+            <nav class="flex items-center">
+                <% if(auth) { %>
+                    <img src="/images/<%= img %>" class="w-[30px] rounded-full mr-5">
+                    <form action="/destroy" method="post" class="hover:bg-slate-700 duration-400 px-1 rounded-sm cursor-pointer">
+                        <input type="submit" class="text-white" value="Sair "> <i class="fa-solid fa-right-from-bracket text-white"></i>
+                    </form>
+                <% }else{ %>
+                    <a href="/login" class="text-white hover:bg-slate-700 duration-400 px-1 rounded-sm cursor-pointer">Entrar <i class="fa-solid fa-right-from-bracket text-white"></i></a>
+                <% } %>
+            </nav>
+        </div>
+    </header>

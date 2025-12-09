@@ -1,0 +1,33 @@
+<%- include('components/header.ejs', {title: 'Cadastro', auth:false}) %>
+
+
+    <main>
+        <div class="mt-12 flex items-center justify-center flex-col">
+            <h2 class="text-center mb-3">Cadastro</h2>
+
+            <form action="/cadastro" method="post" enctype="multipart/form-data" class="w-md">
+                <input
+                        class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                        type="text" name="email" placeholder="E-mail" required>
+                <input
+                        class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                        type="text" name="nome" placeholder="Nome" required>
+                <input
+                        class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                        type="password" name="senha" placeholder="Senha" required>
+                <input
+                        class="border-2 p-2 mb-2 border-solid border-slate-300 rounded-sm outline-none w-full"
+                        type="file" name="foto" required>
+                <input type="submit" name="action" value="Cadastrar"
+                       class="p-2 mb-2 bg-slate-800 hover:bg-slate-700 duration-300 rounded-sm outline-none w-full cursor-pointer text-white">
+            </form>
+        </div>
+    </main>
+
+<% if(typeof erro != 'undefined') { %>
+    <script>
+        alert('Erro ao Cadastrar!');
+    </script>
+<% } %>
+</body>
+</html>
